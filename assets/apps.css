@@ -1,0 +1,86 @@
+/* Apps: a spec-sheet look. Rows rather than cards, facts in a definition list, one blue for actions. */
+
+.theme-apps h1, .theme-apps h2 { letter-spacing: -0.015em; }
+.theme-apps .kind { color: var(--page-muted); font-size: 0.92rem; margin: 2px 0 10px; }
+
+/* Apps list */
+.app-rows { display: grid; }
+.app-row {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(220px, 300px); gap: 8px 32px;
+  padding: 32px 0; border-top: 1px solid var(--page-line);
+}
+.app-row:last-child { border-bottom: 1px solid var(--page-line); }
+.app-row h2 { font-size: 1.5rem; }
+.app-row h2 a { color: inherit; text-decoration: none; }
+.app-row h2 a:hover { text-decoration: underline; }
+.app-main p { max-width: 38em; }
+.app-row .actions { margin-top: 6px; font-size: 0.95rem; }
+
+.facts { margin: 0; display: grid; gap: 0; align-self: start; font-size: 0.92rem; border-top: 1px solid var(--page-line); }
+.facts div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--page-line); }
+.facts dt { color: var(--page-muted); }
+.facts dd { margin: 0; }
+
+.store { font-weight: 600; }
+
+/* Product page */
+.theme-apps .product-hero {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center;
+  padding-top: clamp(32px, 6vw, 72px); padding-bottom: clamp(24px, 4vw, 48px);
+}
+.theme-apps .product-id h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 4px; }
+.theme-apps .product-id .app-icon { margin-bottom: 18px; }
+.theme-apps .tagline { font-size: 1.2rem; margin: 6px 0 14px; }
+.theme-apps .summary { color: var(--page-muted); max-width: 34em; }
+.theme-apps .product-id .facts { margin-top: 18px; max-width: 420px; }
+.theme-apps .product-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.theme-apps .product-body section:first-child { grid-column: span 2; }
+.theme-apps .product-body h2 { font-size: 1.1rem; margin-bottom: 12px; padding-top: 14px; border-top: 2px solid var(--page-ink); }
+.features { padding-left: 1.2em; display: grid; gap: 6px; }
+.theme-apps .product-body .actions { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+/* Arrow Scroller: the ▲ ■ ▼ panel resting on a page of text */
+.hero-art { border-radius: 14px; background: var(--page-surface); border: 1px solid var(--page-line); }
+.panel-art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.page-lines {
+  position: absolute; inset: 28px 28% 28px 28px;
+  background: repeating-linear-gradient(to bottom, var(--page-line) 0 9px, transparent 9px 26px);
+  border-radius: 4px;
+}
+.scroll-panel {
+  position: absolute; right: 14%; top: 50%; transform: translateY(-50%);
+  display: grid; gap: 6px; padding: 8px; border-radius: 16px;
+  background: #e9edf1; border: 1px solid #c7d0d9; box-shadow: 0 10px 24px rgba(23, 32, 42, 0.16);
+}
+.scroll-panel span {
+  display: grid; place-items: center; width: 54px; height: 50px; border-radius: 10px;
+  background: #ffffff; color: #17202a; font-size: 1.15rem; line-height: 1;
+}
+.scroll-panel .stop { color: #155bd5; }
+
+/* NineClip: nine slots, the way the palette lays them out */
+.slots-art { padding: 18px; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.slots li {
+  display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px;
+  border: 1px solid var(--page-line); border-radius: 10px; background: var(--page-bg); font-size: 0.95rem;
+}
+.slots .n {
+  display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px;
+  background: var(--page-link); color: var(--page-surface); font-size: 0.8rem; font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .app-row { grid-template-columns: 72px minmax(0, 1fr); }
+  .app-row .app-icon { width: 72px; height: 72px; }
+  .app-row .facts { grid-column: 2; }
+  .theme-apps .product-hero { grid-template-columns: 1fr; }
+  .theme-apps .product-body { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .app-row { grid-template-columns: 1fr; }
+  .app-row .facts { grid-column: 1; }
+  .theme-apps .product-body { grid-template-columns: 1fr; }
+  .theme-apps .product-body section:first-child { grid-column: auto; }
+  .slots li { min-height: 56px; font-size: 0.85rem; padding: 8px; gap: 6px; }
+}

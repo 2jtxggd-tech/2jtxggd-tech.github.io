@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고양이 리버시의 지원 페이지입니다. 문제 신고, 질문, 개선 요청 방법을 안내합니다.">
+  <title>고양이 리버시 지원</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #17202a;
+      --muted: #5f6c78;
+      --line: #d9e2ec;
+      --accent: #155bd5;
+      --soft: #f5f8fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
+      line-height: 1.75;
+    }
+    .wrap {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    header {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    a { color: var(--accent); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 6vw, 2.8rem);
+      line-height: 1.2;
+    }
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 1.28rem;
+      line-height: 1.35;
+    }
+    p { margin: 0 0 14px; }
+    ul { padding-left: 1.3rem; }
+    .lead,
+    .updated { color: var(--muted); }
+    .box {
+      margin: 18px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+    .langs a { margin-right: 14px; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 24px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>고양이 리버시 지원</h1>
+      <p class="lead">고양이 리버시에 관한 문제, 질문, 개선 요청은 이메일로 문의해 주세요.</p>
+    </header>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">문의하기</h2>
+      <p>고양이 리버시를 포함한 여러 앱의 공용 지원 메일입니다. 제목이나 본문에 '고양이 리버시'라고 적어 주세요.</p>
+      <div class="box">
+        <p>지원 메일:</p>
+        <p class="mail"><a href="mailto:utapps.support@gmail.com">utapps.support@gmail.com</a></p>
+      </div>
+      <p>문의하실 때 다음 정보를 아는 범위에서 알려 주세요.</p>
+      <ul>
+        <li>iPhone 또는 iPad 기종과 iOS·iPadOS 버전</li>
+        <li>고양이 리버시 버전(App Store의 앱 페이지에서 확인할 수 있어요)</li>
+        <li>기대한 동작과 실제로 일어난 일</li>
+        <li>재현 순서</li>
+      </ul>
+      <p>반려동물이나 가족의 사진, 개인정보를 보낼 필요는 없습니다. 화면 사진을 첨부할 때는 개인정보를 가려 주세요.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">자주 묻는 질문</h2>
+      <p><strong>소리가 나지 않아요.</strong><br>iPhone의 무음 스위치가 켜져 있으면 소리가 나지 않습니다. 홈 화면의 '소리 켜기'가 켜져 있는지도 확인해 주세요.</p>
+      <p><strong>사진 말을 만들 수 없어요.</strong><br>카메라를 쓰려면 iPhone의 '설정' &gt; '고양이 리버시'에서 카메라 접근을 허용해 주세요. 대상을 찾지 못하면 배경과 구분하기 쉬운 사진으로 시도해 보세요.</p>
+      <p><strong>표시 언어를 바꾸고 싶어요.</strong><br>iPhone의 언어 또는 '설정' &gt; '고양이 리버시' &gt; '언어'를 따릅니다. 일본어, 영어, 번체 중국어, 한국어를 지원합니다.</p>
+      <p><strong>다른 기기로 설정이나 말을 옮길 수 있나요?</strong><br>설정과 말은 그 기기 안에만 저장되므로 앱에서 옮길 수 없습니다. 말의 오려 낸 사진은 '오려 낸 사진 저장·공유…'로 사진 앱에 저장할 수 있어요.</p>
+      <p><strong>구매했는데 내 말을 늘릴 수 없어요.</strong><br>내 말 목록의 '구매 복원'을 눌러 보세요. 구매한 Apple 계정으로 로그인되어 있어야 해요. 복원으로 돌아오는 것은 구매뿐이고, 사진 말은 돌아오지 않아요.</p>
+    </section>
+
+    <section aria-labelledby="about">
+      <h2 id="about">고양이 리버시에 대해</h2>
+      <p>고양이 리버시는 흰 고양이와 검은 고양이가 거실에서 자리를 차지하는 6×6 리버시 게임입니다. CPU와 대전하거나, 기기 한 대를 번갈아 쓰며 둘이서 할 수 있어요.</p>
+      <p>설정과 사진 말은 기기 안에만 저장되며 개발자에게 보내지 않습니다.</p>
+    </section>
+
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">개인정보</h2>
+      <p>고양이 리버시의 데이터 처리에 대해서는 개인정보 처리방침을 확인해 주세요.</p>
+      <p><a href="privacy-policy.html">고양이 리버시 개인정보 처리방침</a></p>
+    </section>
+
+    <footer>
+      <p class="langs"><a href="../support.html" hreflang="ja">日本語</a><a href="../en/support.html" hreflang="en">English</a><a href="../zh-Hant/support.html" hreflang="zh-Hant">繁體中文</a><a href="../ko/support.html" hreflang="ko">한국어</a></p>
+      <p><a href="privacy-policy.html">개인정보 처리방침</a></p>
+      <p><a href="index.html">고양이 리버시 소개 페이지</a></p>
+      <p>&copy; 2026 고양이 리버시</p>
+    </footer>
+  </main>
+</body>
+</html>

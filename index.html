@@ -1,119 +1,56 @@
 <!doctype html>
-<!--
-  Arrow Scroller public pages for App Store review.
-  GitHub Pages canonical directory: docs/
-  Canonical submission pages: docs/privacy-policy.html and docs/support.html
-  PUBLIC_BASE_URL: https://2jtxggd-tech.github.io/
--->
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Public support and privacy pages for Arrow Scroller, an iPad Safari extension for user-controlled scrolling.">
-  <title>Arrow Scroller</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --text: #17202a;
-      --muted: #5f6c78;
-      --line: #d9e2ec;
-      --accent: #155bd5;
-      --soft: #f5f8fb;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
-      line-height: 1.7;
-    }
-    .wrap {
-      width: min(840px, 100%);
-      margin: 0 auto;
-      padding: 32px 20px 48px;
-    }
-    header {
-      padding: 32px 0 22px;
-      border-bottom: 1px solid var(--line);
-    }
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 7vw, 3rem);
-      line-height: 1.15;
-      letter-spacing: 0;
-    }
-    p { margin: 0 0 14px; }
-    a { color: var(--accent); }
-    .lead {
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 1.06rem;
-    }
-    .links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-    }
-    .link-card {
-      display: block;
-      min-height: 116px;
-      padding: 16px;
-      color: inherit;
-      text-decoration: none;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--soft);
-    }
-    .link-card strong {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 1.05rem;
-    }
-    footer {
-      margin-top: 36px;
-      padding-top: 20px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      font-size: 0.92rem;
-    }
-    @media (max-width: 640px) {
-      .wrap { padding: 24px 16px 40px; }
-      header { padding-top: 24px; }
-      .links { grid-template-columns: 1fr; }
-    }
-  </style>
+  <meta name="color-scheme" content="light dark">
+  <title>名称未定 — アプリとゲーム</title>
+  <meta name="description" content="iPad と Mac で使うアプリと、ゆっくり遊べるゲームを作っています。">
+  <link rel="canonical" href="https://2jtxggd-tech.github.io/">
+  <link rel="alternate" hreflang="ja" href="https://2jtxggd-tech.github.io/">
+  <link rel="alternate" hreflang="en" href="https://2jtxggd-tech.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://2jtxggd-tech.github.io/en/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23155bd5'/%3E%3Crect x='16' width='16' height='32' fill='%238fa676'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/apps.css">
+  <link rel="stylesheet" href="assets/games.css">
 </head>
-<body>
-  <main class="wrap">
-    <header>
-      <p class="eyebrow">Safari Extension</p>
-      <h1>Arrow Scroller</h1>
-      <p class="lead">Arrow Scroller is an iPad Safari extension app that helps users control their own scrolling while reading long pages in Safari.</p>
-    </header>
-
-    <nav class="links" aria-label="Public pages">
-      <a class="link-card" href="privacy-policy.html">
-        <strong>Privacy Policy</strong>
-        Review how Arrow Scroller stores data on device and handles optional support sharing.
-      </a>
-      <a class="link-card" href="support.html">
-        <strong>Support</strong>
-        Contact support for bugs, questions, or feature requests.
-      </a>
-    </nav>
-
-    <footer>
-      <p>Support: <a href="mailto:arrowscroller.support@gmail.com">arrowscroller.support@gmail.com</a></p>
-      <p>&copy; Arrow Scroller</p>
-    </footer>
-  </main>
+<body class="theme-top">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="./"><span class="brand-slot">名称未定</span></a>
+    <nav class="sections" aria-label="サイト"><a href="apps/">Apps</a><a href="games/">Games</a></nav>
+    <nav class="langs" aria-label="言語"><a href="./" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="en/" hreflang="en" lang="en">English</a></nav>
+  </div>
+</header>
+<main id="main" class="top">
+  <div class="top-intro"><h1>アプリとゲーム</h1><p>iPad と Mac で使うアプリと、ゆっくり遊べるゲームを作っています。</p></div>
+  <div class="doors">
+    <section class="door door-apps theme-apps" aria-labelledby="door-apps-h">
+      <h2 id="door-apps-h">Apps</h2><p class="lead">仕事や読書の手間を、少しだけ減らすアプリです。</p>
+      <ul class="door-list"><li><a href="arrowscroller/"><img class="app-icon ios" src="assets/icons/arrowscroller.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="t"><span class="name">Arrow Scroller</span><span class="kind">iPad の Safari 拡張機能</span></span></a></li><li><a href="nineclip/"><img class="app-icon mac" src="assets/icons/nineclip.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="t"><span class="name">NineClip</span><span class="kind">Mac のメニューバーアプリ</span></span></a></li></ul>
+      <p class="door-more"><a href="apps/">Apps の一覧を見る</a></p>
+    </section>
+    <section class="door door-games theme-games" aria-labelledby="door-games-h">
+      <h2 id="door-games-h">Games</h2><p class="lead">ひとりでも、となりの誰かとでも遊べるゲームです。</p>
+      <svg class="board board-small" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><defs><linearGradient id="fur-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbef"/><stop offset="1" stop-color="#f6efde"/></linearGradient><symbol id="cat-w" viewBox="0 0 100 100"><path d="M50 19.8 Q43 20 37.1 23.3 Q30 15 20.5 11.5 Q18 9.5 16.5 13.5 Q11.5 22 9.5 42 Q4.5 50 3 61 C3 80 22 93 50 93 C78 93 97 80 97 61 Q95.5 50 90.5 42 Q88.5 22 83.5 13.5 Q82 9.5 79.5 11.5 Q70 15 62.9 23.3 Q57 20 50 19.8 Z" fill="#000" opacity=".14" transform="translate(0 2)"/><path d="M50 19.8 Q43 20 37.1 23.3 Q30 15 20.5 11.5 Q18 9.5 16.5 13.5 Q11.5 22 9.5 42 Q4.5 50 3 61 C3 80 22 93 50 93 C78 93 97 80 97 61 Q95.5 50 90.5 42 Q88.5 22 83.5 13.5 Q82 9.5 79.5 11.5 Q70 15 62.9 23.3 Q57 20 50 19.8 Z" fill="url(#fur-w)" stroke="#362f34" stroke-width="3" stroke-linejoin="round"/><path d="M19.1 16.8 Q15 24 15 38.3 Q22 31 31.2 27 Q26 20 19.1 16.8 Z M80.9 16.8 Q85 24 85 38.3 Q78 31 68.8 27 Q74 20 80.9 16.8 Z" fill="#db9991"/><ellipse cx="29.1" cy="57.5" rx="7.6" ry="10.15" fill="#342e34"/><circle cx="31.1" cy="53.7" r="2.55" fill="#fff"/><circle cx="25.5" cy="61.65" r="1.1" fill="#fff"/><ellipse cx="70.9" cy="57.5" rx="7.6" ry="10.15" fill="#342e34"/><circle cx="72.9" cy="53.7" r="2.55" fill="#fff"/><circle cx="67.3" cy="61.65" r="1.1" fill="#fff"/><path d="M46.656 63.725 Q50 63.01 53.344 63.725 Q54.576 64.66 50.88 68.51 Q50 69.28 49.12 68.51 Q45.424 64.66 46.656 63.725 Z" fill="#db9991"/><path d="M38.8 70.6 Q44 81 50 70.4 Q56 81 61.2 70.6" fill="none" stroke="#342e34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><linearGradient id="fur-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262328"/><stop offset="1" stop-color="#121014"/></linearGradient><symbol id="cat-b" viewBox="0 0 100 100"><path d="M50 19.8 Q43 20 37.1 23.3 Q30 15 20.5 11.5 Q18 9.5 16.5 13.5 Q11.5 22 9.5 42 Q4.5 50 3 61 C3 80 22 93 50 93 C78 93 97 80 97 61 Q95.5 50 90.5 42 Q88.5 22 83.5 13.5 Q82 9.5 79.5 11.5 Q70 15 62.9 23.3 Q57 20 50 19.8 Z" fill="#000" opacity=".14" transform="translate(0 2)"/><path d="M50 19.8 Q43 20 37.1 23.3 Q30 15 20.5 11.5 Q18 9.5 16.5 13.5 Q11.5 22 9.5 42 Q4.5 50 3 61 C3 80 22 93 50 93 C78 93 97 80 97 61 Q95.5 50 90.5 42 Q88.5 22 83.5 13.5 Q82 9.5 79.5 11.5 Q70 15 62.9 23.3 Q57 20 50 19.8 Z" fill="url(#fur-b)" stroke="#807668" stroke-width="3" stroke-linejoin="round"/><path d="M19.1 16.8 Q15 24 15 38.3 Q22 31 31.2 27 Q26 20 19.1 16.8 Z M80.9 16.8 Q85 24 85 38.3 Q78 31 68.8 27 Q74 20 80.9 16.8 Z" fill="#986a72"/><ellipse cx="29.1" cy="57.5" rx="7.6" ry="10.15" fill="#e9d4aa"/><ellipse cx="29.1" cy="57.5" rx="6.08" ry="8.53" fill="#342e34"/><circle cx="31.1" cy="53.7" r="2.55" fill="#fff"/><circle cx="25.5" cy="61.65" r="1.1" fill="#fff"/><ellipse cx="70.9" cy="57.5" rx="7.6" ry="10.15" fill="#e9d4aa"/><ellipse cx="70.9" cy="57.5" rx="6.08" ry="8.53" fill="#342e34"/><circle cx="72.9" cy="53.7" r="2.55" fill="#fff"/><circle cx="67.3" cy="61.65" r="1.1" fill="#fff"/><path d="M46.656 63.725 Q50 63.01 53.344 63.725 Q54.576 64.66 50.88 68.51 Q50 69.28 49.12 68.51 Q45.424 64.66 46.656 63.725 Z" fill="#e29b96"/><path d="M38.8 70.6 Q44 81 50 70.4 Q56 81 61.2 70.6" fill="none" stroke="#eed8b0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs><rect x="6" y="14" width="588" height="586" rx="34" fill="#4c3422"/><rect x="0" y="0" width="600" height="590" rx="34" fill="#6e4e34"/><rect x="24" y="24" width="552" height="552" rx="18" fill="#5f4430"/><rect x="33" y="33" width="84" height="84" rx="10" fill="#879f6c"/><rect x="123" y="33" width="84" height="84" rx="10" fill="#809866"/><rect x="213" y="33" width="84" height="84" rx="10" fill="#879f6c"/><rect x="303" y="33" width="84" height="84" rx="10" fill="#809866"/><rect x="393" y="33" width="84" height="84" rx="10" fill="#879f6c"/><rect x="483" y="33" width="84" height="84" rx="10" fill="#809866"/><rect x="33" y="123" width="84" height="84" rx="10" fill="#809866"/><rect x="123" y="123" width="84" height="84" rx="10" fill="#879f6c"/><rect x="213" y="123" width="84" height="84" rx="10" fill="#809866"/><rect x="303" y="123" width="84" height="84" rx="10" fill="#879f6c"/><rect x="393" y="123" width="84" height="84" rx="10" fill="#809866"/><rect x="483" y="123" width="84" height="84" rx="10" fill="#879f6c"/><rect x="33" y="213" width="84" height="84" rx="10" fill="#879f6c"/><rect x="123" y="213" width="84" height="84" rx="10" fill="#809866"/><rect x="213" y="213" width="84" height="84" rx="10" fill="#879f6c"/><rect x="303" y="213" width="84" height="84" rx="10" fill="#809866"/><rect x="393" y="213" width="84" height="84" rx="10" fill="#879f6c"/><rect x="483" y="213" width="84" height="84" rx="10" fill="#809866"/><rect x="33" y="303" width="84" height="84" rx="10" fill="#809866"/><rect x="123" y="303" width="84" height="84" rx="10" fill="#879f6c"/><rect x="213" y="303" width="84" height="84" rx="10" fill="#809866"/><rect x="303" y="303" width="84" height="84" rx="10" fill="#879f6c"/><rect x="393" y="303" width="84" height="84" rx="10" fill="#809866"/><rect x="483" y="303" width="84" height="84" rx="10" fill="#879f6c"/><rect x="33" y="393" width="84" height="84" rx="10" fill="#879f6c"/><rect x="123" y="393" width="84" height="84" rx="10" fill="#809866"/><rect x="213" y="393" width="84" height="84" rx="10" fill="#879f6c"/><rect x="303" y="393" width="84" height="84" rx="10" fill="#809866"/><rect x="393" y="393" width="84" height="84" rx="10" fill="#879f6c"/><rect x="483" y="393" width="84" height="84" rx="10" fill="#809866"/><rect x="33" y="483" width="84" height="84" rx="10" fill="#809866"/><rect x="123" y="483" width="84" height="84" rx="10" fill="#879f6c"/><rect x="213" y="483" width="84" height="84" rx="10" fill="#809866"/><rect x="303" y="483" width="84" height="84" rx="10" fill="#879f6c"/><rect x="393" y="483" width="84" height="84" rx="10" fill="#809866"/><rect x="483" y="483" width="84" height="84" rx="10" fill="#879f6c"/><use href="#cat-w" x="218.0" y="218.0" width="74" height="74"/><use href="#cat-w" x="308.0" y="308.0" width="74" height="74"/><use href="#cat-w" x="398.0" y="218.0" width="74" height="74"/><use href="#cat-w" x="218.0" y="398.0" width="74" height="74"/><use href="#cat-w" x="128.0" y="128.0" width="74" height="74"/><use href="#cat-b" x="308.0" y="218.0" width="74" height="74"/><use href="#cat-b" x="218.0" y="308.0" width="74" height="74"/><use href="#cat-b" x="308.0" y="128.0" width="74" height="74"/><use href="#cat-b" x="398.0" y="308.0" width="74" height="74"/><use href="#cat-b" x="308.0" y="398.0" width="74" height="74"/></svg>
+      <ul class="door-list"><li><a href="nekoreversi/"><img class="app-icon ios" src="assets/icons/nekoreversi.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="t"><span class="name">ねこリバーシ</span><span class="kind">iPhone・iPad のリバーシゲーム</span></span></a></li></ul>
+      <p class="door-more"><a href="games/">Games の一覧を見る</a></p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <section class="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">お問い合わせ</h2>
+      <p>作品についてのご質問や不具合は、各作品のサポートページか、次の共通の窓口へお送りください。</p>
+      <p class="mail"><a href="mailto:utapps.support@gmail.com">utapps.support@gmail.com</a></p>
+      <p class="note">Arrow Scroller は、サポートページにある専用の窓口でも受け付けています。</p>
+    </section>
+    <nav class="footer-nav" aria-label="サイト"><a href="./">トップ</a><a href="apps/">Apps</a><a href="games/">Games</a></nav>
+    <p class="copy">&copy; 2026 名称未定</p>
+  </div>
+</footer>
 </body>
 </html>

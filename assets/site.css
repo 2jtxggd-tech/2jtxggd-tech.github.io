@@ -1,0 +1,179 @@
+/* Shared frame for every site-owned page: reset, the two divisions' color tokens, header, footer, the top page.
+   Apps pages add apps.css and Games pages add games.css; neither depends on the other, so Games can move out
+   with site.css and games.css. Mirrored privacy / support pages carry their own inline styles and do not use this. */
+
+:root {
+  /* Apps: quiet paper and ink; the blue matches the live Arrow Scroller and NineClip policy pages. */
+  --apps-bg: #f5f7fa;
+  --apps-surface: #ffffff;
+  --apps-ink: #17202a;
+  --apps-muted: #5b6876;
+  --apps-line: #d6dee7;
+  --apps-accent: #155bd5;
+
+  /* Games: Cat Reversi's living room (the app's Theme.swift Palette). */
+  --games-wall: #f7ecd7;
+  --games-floor: #dcb787;
+  --games-rug: #8fa676;
+  --games-tray: #6e4e34;
+  --games-ink: #403d36;
+  --games-muted: #5b5548;
+  --games-link: #35583f;
+  --games-cream: #fffaeb;
+  --games-sky: #8cc8ec;
+  --games-line: rgba(110, 78, 52, 0.24);
+
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans CJK TC", "Apple SD Gothic Neo", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+  --rounded: ui-rounded, "Hiragino Maru Gothic ProN", "SF Pro Rounded", "Arial Rounded MT Bold", "Apple SD Gothic Neo",
+    "Noto Sans CJK TC", var(--sans);
+
+  --wrap: 1120px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --apps-bg: #121920;
+    --apps-surface: #18212b;
+    --apps-ink: #e8eef4;
+    --apps-muted: #a3b0be;
+    --apps-line: #2c3a48;
+    --apps-accent: #7fb0ff;
+
+    --games-wall: #2e2620;
+    --games-floor: #4a3826;
+    --games-rug: #5e7350;
+    --games-tray: #3a2a1d;
+    --games-ink: #f3e9d6;
+    --games-muted: #cdbfa6;
+    --games-link: #b7d39a;
+    --games-cream: #3a3028;
+    --games-line: rgba(243, 233, 214, 0.18);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  background: var(--page-bg);
+  color: var(--page-ink);
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+p { margin: 0 0 1em; }
+ul { margin: 0; }
+a { color: var(--page-link); text-underline-offset: 0.18em; }
+a:focus-visible, .skip:focus-visible { outline: 3px solid var(--page-link); outline-offset: 3px; border-radius: 4px; }
+
+.theme-top, .theme-apps {
+  --page-bg: var(--apps-bg); --page-ink: var(--apps-ink); --page-muted: var(--apps-muted);
+  --page-line: var(--apps-line); --page-link: var(--apps-accent); --page-surface: var(--apps-surface);
+}
+.theme-games {
+  --page-bg: var(--games-wall); --page-ink: var(--games-ink); --page-muted: var(--games-muted);
+  --page-line: var(--games-line); --page-link: var(--games-link);
+  --page-surface: var(--games-cream);
+}
+.theme-top { --page-bg: var(--apps-surface); }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  padding: 8px 14px; background: var(--page-surface); color: var(--page-ink); border-radius: 6px;
+}
+.skip:focus { top: 12px; }
+
+/* Header: the brand slot, the two divisions, the languages of this page. */
+.site-header { border-bottom: 1px solid var(--page-line); background: var(--page-bg); }
+.site-header .bar {
+  max-width: var(--wrap); margin: 0 auto; padding: 14px var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
+}
+.brand { text-decoration: none; color: var(--page-ink); margin-right: auto; }
+.brand-slot {
+  /* An honest placeholder until the name is chosen: a dashed outline around the words "Name TBD". */
+  display: inline-block; padding: 2px 12px; border: 1.5px dashed currentColor; border-radius: 6px;
+  font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em; opacity: 0.85;
+}
+.sections, .langs { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.95rem; }
+.sections a, .langs a { color: var(--page-ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.sections a:hover, .langs a:hover { border-bottom-color: var(--page-line); }
+.sections a[aria-current], .langs a[aria-current] { border-bottom-color: currentColor; font-weight: 600; }
+.langs { font-size: 0.88rem; color: var(--page-muted); }
+.langs a { color: var(--page-muted); }
+.langs a[aria-current] { color: var(--page-ink); }
+
+/* Footer */
+.site-footer { margin-top: clamp(48px, 8vw, 96px); border-top: 1px solid var(--page-line); color: var(--page-muted); }
+.site-footer .inner {
+  max-width: var(--wrap); margin: 0 auto; padding: 32px var(--gutter) 40px;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 48px; font-size: 0.92rem;
+}
+.site-footer h2 { font-size: 1rem; color: var(--page-ink); margin-bottom: 8px; }
+.site-footer .mail { font-weight: 600; overflow-wrap: anywhere; }
+.site-footer .note { font-size: 0.86rem; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; align-content: start; }
+.footer-nav a { color: var(--page-ink); }
+.site-footer .copy { grid-column: 1 / -1; margin: 0; font-size: 0.85rem; }
+
+/* App icons: iOS icons are square and get the system's rounded shape; the Mac icon already has its own. */
+.app-icon { flex: none; }
+.app-icon.ios { border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+
+/* Shared text blocks */
+.page-head, .product-hero, .product-body, .back, .app-rows, .games-index > *, .not-found {
+  max-width: var(--wrap); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter);
+}
+.page-head { padding-top: clamp(32px, 6vw, 72px); padding-bottom: clamp(20px, 3vw, 32px); }
+.page-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.lead { color: var(--page-muted); font-size: 1.05rem; max-width: 40em; }
+.page-head .lead { margin-top: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 0; }
+.back { margin-top: 40px; }
+
+/* ---------------------------------------------------------------- top page: two doors */
+.top-intro { max-width: var(--wrap); margin: 0 auto; padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(20px, 3vw, 32px); }
+.top-intro h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); letter-spacing: -0.01em; }
+.top-intro p { color: var(--page-muted); margin: 10px 0 0; font-size: 1.05rem; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--apps-line); }
+.door { padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(32px, 5vw, 56px); background: var(--page-bg); color: var(--page-ink); }
+/* Each half reaches the window's edge, while its words line up with the header's column (100% is the half). */
+.door-apps { padding-left: max(var(--gutter), calc(100% - var(--wrap) / 2 + var(--gutter))); padding-right: clamp(24px, 4vw, 56px); }
+.door-games { padding-right: max(var(--gutter), calc(100% - var(--wrap) / 2 + var(--gutter))); padding-left: clamp(24px, 4vw, 56px); }
+.door h2 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+.door .lead { margin: 6px 0 24px; }
+.door-apps h2 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; }
+.door-games { font-family: var(--rounded); border-left: 1px solid var(--apps-line); }
+.door-games h2 { font-weight: 800; color: var(--games-tray); }
+@media (prefers-color-scheme: dark) { .door-games h2 { color: var(--games-ink); } }
+.door-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.door-list a {
+  display: flex; align-items: center; gap: 14px; padding: 10px 12px; margin: 0 -12px; border-radius: 12px;
+  text-decoration: none; color: inherit;
+}
+.door-list a:hover { background: color-mix(in srgb, var(--page-ink) 6%, transparent); }
+.door-list .t { display: grid; }
+.door-list .name { font-weight: 700; font-size: 1.08rem; }
+.door-list .kind { color: var(--page-muted); font-size: 0.9rem; }
+.door-more { margin: 22px 0 0; font-weight: 600; }
+.board-small { width: min(260px, 70%); margin: 0 0 20px; transform: rotate(-3deg); }
+
+@media (max-width: 760px) {
+  .doors { grid-template-columns: 1fr; }
+  .door-games { border-left: 0; border-top: 1px solid var(--apps-line); }
+  .door-apps, .door-games { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .site-footer .inner { grid-template-columns: 1fr; }
+}
+
+.not-found { padding-top: 64px; padding-bottom: 64px; }
+.not-found h1 { font-size: 2rem; margin-bottom: 12px; }
+.not-found h2 { font-size: 1.3rem; margin: 32px 0 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
