@@ -37,7 +37,7 @@
 .theme-apps .product-body section:first-child { grid-column: span 2; }
 .theme-apps .product-body h2 { font-size: 1.1rem; margin-bottom: 12px; padding-top: 14px; border-top: 2px solid var(--page-ink); }
 .features { padding-left: 1.2em; display: grid; gap: 6px; }
-.theme-apps .product-body .actions { flex-direction: column; align-items: flex-start; gap: 8px; }
+.theme-apps .product-body .actions { flex-direction: column; align-items: flex-start; gap: 0; }
 
 /* Arrow Scroller: the ▲ ■ ▼ panel resting on a page of text */
 .hero-art { border-radius: 14px; background: var(--page-surface); border: 1px solid var(--page-line); }
@@ -56,10 +56,15 @@
   display: grid; place-items: center; width: 54px; height: 50px; border-radius: 10px;
   background: #ffffff; color: #17202a; font-size: 1.15rem; line-height: 1;
 }
-.scroll-panel .stop { color: #155bd5; }
+.scroll-panel .stop { color: #0c6a6e; }   /* Arrow Scroller's teal; the keys stay light in dark mode, so it is fixed */
 
-/* NineClip: nine slots, the way the palette lays them out */
-.slots-art { padding: 18px; }
+/* NineClip: nine slots, the way the palette lays them out. In a narrow box the number sits above its label. */
+.slots-art { padding: 18px; container-type: inline-size; }
+@container (max-width: 400px) {
+  .slots { gap: 8px; }
+  .slots li { flex-direction: column; justify-content: center; gap: 4px; min-height: 0; padding: 8px 4px; font-size: 0.82rem; line-height: 1.4; white-space: nowrap; }
+  .slots .n { width: 22px; height: 22px; border-radius: 6px; font-size: 0.72rem; }
+}
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .slots li {
   display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px;
@@ -82,5 +87,4 @@
   .app-row .facts { grid-column: 1; }
   .theme-apps .product-body { grid-template-columns: 1fr; }
   .theme-apps .product-body section:first-child { grid-column: auto; }
-  .slots li { min-height: 56px; font-size: 0.85rem; padding: 8px; gap: 6px; }
 }

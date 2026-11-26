@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Writes the site-owned pages of this public repository: the shared top, the Apps and Games lists, and one page per
-product. Standard library only; run from the repository root:
+"""Writes the site-owned pages of this public repository: the shared top (one band per work) and one page per
+product; the Apps and Games lists too once LIST_PAGES is on. Standard library only; run from the repository root:
 
     python3 scripts/build_site.py
 
@@ -15,9 +15,14 @@ BASE_URL = "https://2jtxggd-tech.github.io/"   # used only for canonical and hre
 YEAR = "2026"
 CONTACT = "utapps.support@gmail.com"           # the shared support address (NineClip, Cat Reversi)
 
-# The brand or trade name is not decided (the user decides). The placeholder is shown on purpose, so a published
-# page never claims a name that was not chosen. Change it here only.
-BRAND = {"ja": "名称未定", "en": "Name TBD", "zh-Hant": "Name TBD", "ko": "Name TBD"}
+# The brand or trade name is not decided (the user decides). While it is None, pages show the plain words
+# "アプリとゲーム / Apps and games" where a name would go and print no copyright holder, so a published page never
+# claims a name that was not chosen. Once chosen, set it here only: {"ja": "…", "en": "…", "zh-Hant": "…", "ko": "…"}.
+BRAND = None
+
+# The Apps and Games list pages. Off while the top shows every work; each product keeps its `division` either way.
+# Turn on when the top no longer holds them all: the lists, their header and footer links and the "back" links return.
+LIST_PAGES = False
 
 LANG_LABEL = {"ja": "日本語", "en": "English", "zh-Hant": "繁體中文", "ko": "한국어"}
 SITE_LANGS = ["ja", "en"]   # the top and the two lists; a product may have more (its own `langs`)
@@ -29,10 +34,13 @@ W = {
         contact_h="お問い合わせ",
         contact_p="作品についてのご質問や不具合は、各作品のサポートページか、次の共通の窓口へお送りください。",
         contact_note="Arrow Scroller は、サポートページにある専用の窓口でも受け付けています。",
-        top_title="アプリとゲーム", top_lead="iPad と Mac で使うアプリと、ゆっくり遊べるゲームを作っています。",
+        top_title="アプリとゲーム",
+        # The top's headline, in phrases: a line may break between two phrases but not inside one.
+        top_h=["iPad と Mac で使うアプリと、", "ゆっくり遊べるゲームを", "作っています。"],
+        top_sub="個人で開発している作品を、このページにまとめています。",
+        other_works="ほかの作品を見る",
         apps_lead="仕事や読書の手間を、少しだけ減らすアプリです。",
         games_lead="ひとりでも、となりの誰かとでも遊べるゲームです。",
-        see_apps="Apps の一覧を見る", see_games="Games の一覧を見る",
         apps_title="Apps", apps_desc="iPad と Mac のアプリの一覧です。",
         games_title="Games", games_desc="iPhone と iPad のゲームの一覧です。",
         games_more="新しい作品は、できしだいここに並べます。",
@@ -49,10 +57,12 @@ W = {
         contact_h="Contact",
         contact_p="For questions or problems with any product, use its support page or write to the shared address below.",
         contact_note="Arrow Scroller also has its own address on its support page.",
-        top_title="Apps and games", top_lead="Small apps for iPad and Mac, and games to play at your own pace.",
+        top_title="Apps and games",
+        top_h=["Small apps for iPad and Mac,", "and games to play", "at your own pace."],
+        top_sub="Made by one independent developer. Everything is on this page.",
+        other_works="See the other apps and games",
         apps_lead="Apps that take a little effort out of work and reading.",
         games_lead="Games to play on your own or with someone next to you.",
-        see_apps="See all apps", see_games="See all games",
         apps_title="Apps", apps_desc="Apps for iPad and Mac.",
         games_title="Games", games_desc="Games for iPhone and iPad.",
         games_more="New games will appear here when they are ready.",
@@ -68,17 +78,17 @@ W = {
         skip="跳到主要內容", site_nav="網站", lang_nav="語言", top="首頁",
         contact_h="聯絡方式",
         contact_p="對作品有任何疑問或問題，請透過各作品的支援頁面，或寄信到以下的共用信箱。",
-        details="詳細資訊", support="支援", privacy="隱私權政策",
+        details="詳細資訊", store="在 App Store 查看", support="支援", privacy="隱私權政策",
         features_h="特色", links_h="支援與政策", price_h="價格", lang_h="支援的語言", status="狀態",
-        back_games="回到遊戲列表",
+        back_games="回到遊戲列表", other_works="查看其他作品",
     ),
     "ko": dict(
         skip="본문으로 건너뛰기", site_nav="사이트", lang_nav="언어", top="홈",
         contact_h="문의",
         contact_p="작품에 관한 질문이나 문제는 각 작품의 지원 페이지 또는 아래 공용 주소로 보내 주세요.",
-        details="자세히 보기", support="지원", privacy="개인정보 처리방침",
+        details="자세히 보기", store="App Store에서 보기", support="지원", privacy="개인정보 처리방침",
         features_h="특징", links_h="지원과 정책", price_h="가격", lang_h="지원 언어", status="상태",
-        back_games="게임 목록으로 돌아가기",
+        back_games="게임 목록으로 돌아가기", other_works="다른 작품 보기",
     ),
 }
 
@@ -87,71 +97,14 @@ def w(lang, key):
     return W.get(lang, {}).get(key) or W["en"][key]
 
 
-# One entry per product. `division` puts it under Apps or Games; `langs` are the languages of its own page;
-# `privacy` / `support` map each language to the mirrored page (a path from the site root); `store` is omitted
-# until the product is on sale. Words come from each app's store metadata or its own repository.
+# One entry per product, newest first: the top shows one band per entry, in this order. List only works that are
+# released or about to be; no roadmap. `division` files it under Apps or Games (kept on every page as a class, and
+# used by the list pages when LIST_PAGES is on); `langs` are the languages of its own page; `privacy` / `support`
+# map each language to the mirrored page (a path from the site root); `store` is the page where people get it,
+# None until it is on sale, and `store_label` ({lang: words}) replaces "View on the App Store" for another store.
+# A work's own colors are the `.tone-<slug>` block in assets/site.css; without one it wears its division's colors.
+# Words come from each app's store metadata or its own repository.
 PRODUCTS = [
-    dict(
-        slug="arrowscroller", division="apps", langs=["ja", "en"], icon="assets/icons/arrowscroller.png",
-        icon_shape="ios", hero="panel", store="https://apps.apple.com/app/id6789838735",
-        privacy={"ja": "privacy-policy.html", "en": "privacy-policy.html"},
-        support={"ja": "support.html", "en": "support.html"}, policy_lang="en",
-        name={"ja": "Arrow Scroller", "en": "Arrow Scroller"},
-        kind={"ja": "iPad の Safari 拡張機能", "en": "Safari extension for iPad"},
-        tagline={"ja": "長文ページのスクロール補助", "en": "Tap-friendly page scrolling"},
-        summary={
-            "ja": "iPad の Safari で長い記事や資料、ヘルプページを読むときのスクロール補助です。ページ上の小さな▲■▼パネルを"
-                  "タップして、読みやすい量だけ上下に移動できます。",
-            "en": "Arrow Scroller is an iPad Safari extension for reading long pages with fewer hand movements. "
-                  "Tap the small ▲ / ■ / ▼ panel to move through an article at a comfortable pace."},
-        features={
-            "ja": ["▲▼で上下にスクロール、■で止める", "速度は 4 段階。上と下で別の速度にできる",
-                   "▲を上へ、▼を下へ引いて離すと自動スクロール。■で止める", "パネルの位置はドラッグで動かし、端末に保存",
-                   "シルバー、ダーク、ワイン、ウッド、ブリックの 5 つのテーマ"],
-            "en": ["Move through long pages without reaching for the Safari scrollbar",
-                   "Keep your reading position steady with small tap-based movements",
-                   "Start and stop auto-scroll when you want a continuous pace",
-                   "Choose from simple panel themes for light or dark reading pages",
-                   "Keep settings such as position, theme, and speed on your device"]},
-        facts={
-            "ja": [("platform", "iPad の Safari"), ("data", "設定は端末の中に保存"), ("get", "App Store")],
-            "en": [("platform", "Safari on iPad"), ("data", "Settings stay on your device"), ("get", "App Store")]},
-        privacy_note={
-            "ja": "アカウント登録は不要で、広告・解析・トラッキングの SDK はありません。閲覧中の URL、ページの内容、"
-                  "閲覧履歴を開発者へ送ることはありません。",
-            "en": "No account is required, and there are no ads, analytics or tracking SDKs. The URLs, page content "
-                  "and browsing history you read are not sent to the developer."},
-    ),
-    dict(
-        slug="nineclip", division="apps", langs=["ja", "en"], icon="assets/icons/nineclip.png",
-        icon_shape="mac", hero="slots", store="https://apps.apple.com/app/id6806150992",
-        privacy={"ja": "nineclip/privacy-policy.html", "en": "nineclip/en/privacy-policy.html"},
-        support={"ja": "nineclip/support.html", "en": "nineclip/en/support.html"},
-        name={"ja": "NineClip", "en": "NineClip"},
-        kind={"ja": "Mac のメニューバーアプリ", "en": "Menu bar app for Mac"},
-        tagline={"ja": "定型文・スニペットをすばやくコピー", "en": "Text Snippets in Your Menu Bar"},   # store subtitles
-        summary={
-            "ja": "よく使う文章を Mac のメニューバーからすばやく呼び出し、クリップボードへコピーできる定型文管理アプリです。",
-            "en": "NineClip is a text snippet manager that lets you quickly retrieve frequently used text from the "
-                  "Mac menu bar and copy it to the clipboard."},
-        features={
-            "ja": ["メニューバーから定型文を検索してコピー", "9 つの固定スロットと追加スロット", "グループ、タグ、メモで整理",
-                   "Today Palette と最近使った項目", "グローバルショートカット", "定型文の読み込み、書き出し、バックアップ、復元"],
-            "en": ["Search for and copy snippets from the menu bar", "Nine fixed slots and additional slots",
-                   "Organize snippets with groups, tags, and notes", "Today Palette and recently used items",
-                   "Global keyboard shortcut", "Import, export, back up, and restore snippets"]},
-        facts={
-            "ja": [("platform", "Mac(メニューバー)"), ("data", "定型文は Mac の中に保存"), ("get", "Mac App Store")],
-            "en": [("platform", "Mac (menu bar)"), ("data", "Snippets stay on your Mac"), ("get", "Mac App Store")]},
-        privacy_note={
-            "ja": "アカウント登録や広告、アクセス解析はなく、定型文を外部サーバへ送信しません。コピー専用で、ほかのアプリへ"
-                  "自動で貼り付けることはありません。",
-            "en": "No account, ads or analytics. Your snippets are never sent to external servers. NineClip only copies "
-                  "to the clipboard and never pastes into other apps by itself."},
-        # Example labels for the drawing of nine slots only (not from the app); the drawing is hidden from screen readers.
-        slots={"ja": ["あいさつ", "住所", "署名", "お礼", "日程", "URL", "確認", "メモ", "定型"],
-               "en": ["Greeting", "Address", "Signature", "Thanks", "Schedule", "Link", "Confirm", "Note", "Reply"]},
-    ),
     dict(
         slug="nekoreversi", division="games", langs=["ja", "en", "zh-Hant", "ko"], icon="assets/icons/nekoreversi.png",
         icon_shape="ios", hero="board", store=None,
@@ -207,6 +160,67 @@ PRODUCTS = [
             "ja": [("platform", "iPhone・iPad"), ("languages", "日本語、English、繁體中文、한국어")],
             "en": [("platform", "iPhone and iPad"), ("languages", "日本語, English, 繁體中文, 한국어")],
             "zh-Hant": [], "ko": []},
+    ),
+    dict(
+        slug="nineclip", division="apps", langs=["ja", "en"], icon="assets/icons/nineclip.png",
+        icon_shape="mac", hero="slots", store="https://apps.apple.com/app/id6806150992",
+        privacy={"ja": "nineclip/privacy-policy.html", "en": "nineclip/en/privacy-policy.html"},
+        support={"ja": "nineclip/support.html", "en": "nineclip/en/support.html"},
+        name={"ja": "NineClip", "en": "NineClip"},
+        kind={"ja": "Mac のメニューバーアプリ", "en": "Menu bar app for Mac"},
+        tagline={"ja": "定型文・スニペットをすばやくコピー", "en": "Text Snippets in Your Menu Bar"},   # store subtitles
+        summary={
+            "ja": "よく使う文章を Mac のメニューバーからすばやく呼び出し、クリップボードへコピーできる定型文管理アプリです。",
+            "en": "NineClip is a text snippet manager that lets you quickly retrieve frequently used text from the "
+                  "Mac menu bar and copy it to the clipboard."},
+        features={
+            "ja": ["メニューバーから定型文を検索してコピー", "9 つの固定スロットと追加スロット", "グループ、タグ、メモで整理",
+                   "Today Palette と最近使った項目", "グローバルショートカット", "定型文の読み込み、書き出し、バックアップ、復元"],
+            "en": ["Search for and copy snippets from the menu bar", "Nine fixed slots and additional slots",
+                   "Organize snippets with groups, tags, and notes", "Today Palette and recently used items",
+                   "Global keyboard shortcut", "Import, export, back up, and restore snippets"]},
+        facts={
+            "ja": [("platform", "Mac(メニューバー)"), ("data", "定型文は Mac の中に保存"), ("get", "Mac App Store")],
+            "en": [("platform", "Mac (menu bar)"), ("data", "Snippets stay on your Mac"), ("get", "Mac App Store")]},
+        privacy_note={
+            "ja": "アカウント登録や広告、アクセス解析はなく、定型文を外部サーバへ送信しません。コピー専用で、ほかのアプリへ"
+                  "自動で貼り付けることはありません。",
+            "en": "No account, ads or analytics. Your snippets are never sent to external servers. NineClip only copies "
+                  "to the clipboard and never pastes into other apps by itself."},
+        # Example labels for the drawing of nine slots only (not from the app); the drawing is hidden from screen readers.
+        slots={"ja": ["あいさつ", "住所", "署名", "お礼", "日程", "URL", "確認", "メモ", "定型"],
+               "en": ["Greeting", "Address", "Signature", "Thanks", "Schedule", "Link", "Confirm", "Note", "Reply"]},
+    ),
+    dict(
+        slug="arrowscroller", division="apps", langs=["ja", "en"], icon="assets/icons/arrowscroller.png",
+        icon_shape="ios", hero="panel", store="https://apps.apple.com/app/id6789838735",
+        privacy={"ja": "privacy-policy.html", "en": "privacy-policy.html"},
+        support={"ja": "support.html", "en": "support.html"}, policy_lang="en",
+        name={"ja": "Arrow Scroller", "en": "Arrow Scroller"},
+        kind={"ja": "iPad の Safari 拡張機能", "en": "Safari extension for iPad"},
+        tagline={"ja": "長文ページのスクロール補助", "en": "Tap-friendly page scrolling"},
+        summary={
+            "ja": "iPad の Safari で長い記事や資料、ヘルプページを読むときのスクロール補助です。ページ上の小さな▲■▼パネルを"
+                  "タップして、読みやすい量だけ上下に移動できます。",
+            "en": "Arrow Scroller is an iPad Safari extension for reading long pages with fewer hand movements. "
+                  "Tap the small ▲ / ■ / ▼ panel to move through an article at a comfortable pace."},
+        features={
+            "ja": ["▲▼で上下にスクロール、■で止める", "速度は 4 段階。上と下で別の速度にできる",
+                   "▲を上へ、▼を下へ引いて離すと自動スクロール。■で止める", "パネルの位置はドラッグで動かし、端末に保存",
+                   "シルバー、ダーク、ワイン、ウッド、ブリックの 5 つのテーマ"],
+            "en": ["Move through long pages without reaching for the Safari scrollbar",
+                   "Keep your reading position steady with small tap-based movements",
+                   "Start and stop auto-scroll when you want a continuous pace",
+                   "Choose from simple panel themes for light or dark reading pages",
+                   "Keep settings such as position, theme, and speed on your device"]},
+        facts={
+            "ja": [("platform", "iPad の Safari"), ("data", "設定は端末の中に保存"), ("get", "App Store")],
+            "en": [("platform", "Safari on iPad"), ("data", "Settings stay on your device"), ("get", "App Store")]},
+        privacy_note={
+            "ja": "アカウント登録は不要で、広告・解析・トラッキングの SDK はありません。閲覧中の URL、ページの内容、"
+                  "閲覧履歴を開発者へ送ることはありません。",
+            "en": "No account is required, and there are no ads, analytics or tracking SDKs. The URLs, page content "
+                  "and browsing history you read are not sent to the developer."},
     ),
 ]
 
@@ -285,33 +299,47 @@ def lang_switch(path, lang, kind, slug):
     return f'<nav class="langs" aria-label="{e(w(lang, "lang_nav"))}">' + "".join(items) + "</nav>"
 
 
+def site_name(lang):
+    """The words in the header's name position: the brand once chosen, until then the plain "Apps and games"."""
+    return (BRAND or {}).get(lang) or w(lang, "top_title")
+
+
+def body_class(division, slug=None):
+    """A page wears its division's colors (theme-…), and a product page its own on top of them (tone-…)."""
+    return ("theme-" + division if division else "theme-top") + (f" tone-{slug}" if slug else "")
+
+
 def header(path, lang, kind, slug, division):
-    # "page" on the list a visitor is on; "true" on the list a product page belongs to.
-    cur = lambda d: ' aria-current="page"' if kind == d else (' aria-current="true"' if division == d else "")
-    sections = (f'<nav class="sections" aria-label="{e(w(lang, "site_nav"))}">'
-                f'<a href="{link(path, "apps", lang)}"{cur("apps")}>Apps</a>'
-                f'<a href="{link(path, "games", lang)}"{cur("games")}>Games</a></nav>')
-    return (f'<body class="{"theme-" + division if division else "theme-top"}">\n'
+    sections = ""
+    if LIST_PAGES:
+        # "page" on the list a visitor is on; "true" on the list a product page belongs to.
+        cur = lambda d: ' aria-current="page"' if kind == d else (' aria-current="true"' if division == d else "")
+        sections = (f'    <nav class="sections" aria-label="{e(w(lang, "site_nav"))}">'
+                    f'<a href="{link(path, "apps", lang)}"{cur("apps")}>Apps</a>'
+                    f'<a href="{link(path, "games", lang)}"{cur("games")}>Games</a></nav>\n')
+    here = ' aria-current="page"' if kind == "top" else ""
+    return (f'<body class="{body_class(division, slug)}">\n'
             f'<a class="skip" href="#main">{e(w(lang, "skip"))}</a>\n'
             f'<header class="site-header">\n  <div class="bar">\n'
-            f'    <a class="brand" href="{link(path, "top", lang)}"><span class="brand-slot">{e(BRAND[lang])}</span></a>\n'
-            f'    {sections}\n    {lang_switch(path, lang, kind, slug)}\n  </div>\n</header>\n')
+            f'    <a class="brand" href="{link(path, "top", lang)}"{here}>{e(site_name(lang))}</a>\n'
+            f'{sections}    {lang_switch(path, lang, kind, slug)}\n  </div>\n</header>\n')
 
 
-def footer(path, lang, division=None):
+def footer(path, lang, division=None, kind=None):
     # The Arrow Scroller note belongs to the shared top and Apps; Games pages stay free of other products.
     note = W.get(lang, {}).get("contact_note") if division != "games" else None
+    links = "" if kind == "top" else f'<a href="{link(path, "top", lang)}">{e(w(lang, "top"))}</a>'
+    if LIST_PAGES:
+        links += f'<a href="{link(path, "apps", lang)}">Apps</a><a href="{link(path, "games", lang)}">Games</a>'
+    nav = f'    <nav class="footer-nav" aria-label="{e(w(lang, "site_nav"))}">{links}</nav>\n' if links else ""
+    copy = f'    <p class="copy">&copy; {YEAR} {e(BRAND[lang])}</p>\n' if BRAND else ""
     return (f'<footer class="site-footer">\n  <div class="inner">\n'
             f'    <section class="contact" aria-labelledby="contact-h">\n'
             f'      <h2 id="contact-h">{e(w(lang, "contact_h"))}</h2>\n'
             f'      <p>{e(w(lang, "contact_p"))}</p>\n'
             f'      <p class="mail"><a href="mailto:{CONTACT}">{CONTACT}</a></p>\n'
             + (f'      <p class="note">{e(note)}</p>\n' if note else "") +
-            f'    </section>\n'
-            f'    <nav class="footer-nav" aria-label="{e(w(lang, "site_nav"))}">'
-            f'<a href="{link(path, "top", lang)}">{e(w(lang, "top"))}</a>'
-            f'<a href="{link(path, "apps", lang)}">Apps</a><a href="{link(path, "games", lang)}">Games</a></nav>\n'
-            f'    <p class="copy">&copy; {YEAR} {e(BRAND[lang])}</p>\n  </div>\n</footer>\n</body>\n</html>\n')
+            f'    </section>\n{nav}{copy}  </div>\n</footer>\n</body>\n</html>\n')
 
 
 # ---------------------------------------------------------------- drawings (decorative, hidden from assistive tech)
@@ -389,13 +417,26 @@ def icon(path, p, lang, size):
             f'alt="" loading="lazy" decoding="async">')
 
 
+def art_html(p, lang):
+    """The work's one picture, drawn in code: the same on the top's band and on its own page."""
+    if p["hero"] == "panel":
+        return panel_html()
+    if p["hero"] == "slots":
+        return slots_html(p, lang)
+    return f'<div class="rug">{board_svg()}</div>'
+
+
+def store_label(p, lang):
+    return (p.get("store_label") or {}).get(lang) or w(lang, "store")
+
+
 def policy_links(path, p, lang):
     en_only = p.get("policy_lang") == "en" and lang != "en"
     sup = w(lang, "support_en" if en_only else "support")
     pri = w(lang, "privacy_en" if en_only else "privacy")
     out = ""
     if p.get("store"):
-        out += f'<a class="store" href="{p["store"]}">{e(w(lang, "store"))}</a>'
+        out += f'<a class="store" href="{p["store"]}">{e(store_label(p, lang))}</a>'
     hl = ' hreflang="en"' if en_only else ""
     out += (f'<a href="{rel(path, p["support"][lang])}"{hl}>{e(sup)}</a>'
             f'<a href="{rel(path, p["privacy"][lang])}"{hl}>{e(pri)}</a>')
@@ -412,29 +453,38 @@ def facts_dl(p, lang):
 # ---------------------------------------------------------------- pages
 
 def top_page(lang):
+    """One band per work, in PRODUCTS order. A band wears the work's own colors and shows its one picture; its
+    division stays on it as a class and data-division, though the top does not sort by it."""
     path = page_path("top", lang)
-    apps = [p for p in PRODUCTS if p["division"] == "apps"]
-    games = [p for p in PRODUCTS if p["division"] == "games"]
-    item = lambda p: (f'<li><a href="{link(path, "product", lang, p["slug"])}">{icon(path, p, lang, 56)}'
-                      f'<span class="t"><span class="name">{e(p["name"].get(lang) or p["name"]["en"])}</span>'
-                      f'<span class="kind">{e(p["kind"].get(lang) or p["kind"]["en"])}</span></span></a></li>')
+    bands = ""
+    for p in PRODUCTS:
+        s, pl = p["slug"], pick_lang("product", lang, p["slug"])
+        href = link(path, "product", lang, s)
+        # Each band repeats the same link words, so a link's accessible name adds the work's name.
+        actions = ""
+        if p.get("store"):
+            actions += (f'<a class="btn" id="g-{s}" aria-labelledby="g-{s} w-{s}" href="{p["store"]}">'
+                        f'{e(store_label(p, pl))}</a>')
+        actions += f'<a id="m-{s}" aria-labelledby="m-{s} w-{s}" href="{href}">{e(w(lang, "details"))}</a>'
+        status = f'        <p class="status">{e(p["status"][pl])}</p>\n' if p.get("status") else ""
+        bands += (f'  <article class="work {body_class(p["division"], s)}" data-division="{p["division"]}" '
+                  f'aria-labelledby="w-{s}">\n    <div class="work-in">\n      <div class="work-text">\n'
+                  f'        <div class="work-id">{icon(path, p, lang, 84)}<div>'
+                  f'<h2 id="w-{s}"><a href="{href}">{e(p["name"][pl])}</a></h2>'
+                  f'<p class="work-kind">{e(p["kind"][pl])}</p></div></div>\n'
+                  f'        <p class="work-tagline">{e(p["tagline"][pl])}</p>\n{status}'
+                  f'        <p class="work-actions">{actions}</p>\n      </div>\n'
+                  f'      <a class="work-art" href="{href}" tabindex="-1" aria-hidden="true">{art_html(p, pl)}</a>\n'
+                  f'    </div>\n  </article>\n')
+    gap = "" if lang == "ja" else " "   # Japanese phrases join without a space
+    phrases = gap.join(f'<span class="ph">{e(x)}</span>' for x in w(lang, "top_h"))
     body = (f'<main id="main" class="top">\n'
-            f'  <div class="top-intro"><h1>{e(w(lang, "top_title"))}</h1><p>{e(w(lang, "top_lead"))}</p></div>\n'
-            f'  <div class="doors">\n'
-            f'    <section class="door door-apps theme-apps" aria-labelledby="door-apps-h">\n'
-            f'      <h2 id="door-apps-h">Apps</h2><p class="lead">{e(w(lang, "apps_lead"))}</p>\n'
-            f'      <ul class="door-list">{"".join(item(p) for p in apps)}</ul>\n'
-            f'      <p class="door-more"><a href="{link(path, "apps", lang)}">{e(w(lang, "see_apps"))}</a></p>\n'
-            f'    </section>\n'
-            f'    <section class="door door-games theme-games" aria-labelledby="door-games-h">\n'
-            f'      <h2 id="door-games-h">Games</h2><p class="lead">{e(w(lang, "games_lead"))}</p>\n'
-            f'      {board_svg("board board-small")}\n'
-            f'      <ul class="door-list">{"".join(item(p) for p in games)}</ul>\n'
-            f'      <p class="door-more"><a href="{link(path, "games", lang)}">{e(w(lang, "see_games"))}</a></p>\n'
-            f'    </section>\n  </div>\n</main>\n')
-    return path, (head(path, lang, f'{BRAND[lang]} — {w(lang, "top_title")}', w(lang, "top_lead"), "top", None,
-                       ["assets/site.css", "assets/apps.css", "assets/games.css"])
-                  + header(path, lang, "top", None, None) + body + footer(path, lang))
+            f'  <div class="top-intro"><h1>{phrases}</h1><p>{e(w(lang, "top_sub"))}</p></div>\n{bands}</main>\n')
+    comma = "、" if lang == "ja" else ", "
+    title = f'{site_name(lang)} — {comma.join(p["name"][pick_lang("product", lang, p["slug"])] for p in PRODUCTS[:4])}'
+    desc = gap.join(w(lang, "top_h"))
+    return path, (head(path, lang, title, desc, "top", None, ["assets/site.css", "assets/apps.css", "assets/games.css"])
+                  + header(path, lang, "top", None, None) + body + footer(path, lang, kind="top"))
 
 
 def apps_page(lang):
@@ -452,7 +502,7 @@ def apps_page(lang):
                  f'      </div>\n      {facts_dl(p, lang)}\n    </article>\n')
     body = (f'<main id="main" class="apps-index">\n  <div class="page-head"><h1>Apps</h1>'
             f'<p class="lead">{e(w(lang, "apps_lead"))}</p></div>\n  <div class="app-rows">\n{rows}  </div>\n</main>\n')
-    return path, (head(path, lang, f'Apps — {BRAND[lang]}', w(lang, "apps_desc"), "apps", None,
+    return path, (head(path, lang, f'Apps — {site_name(lang)}', w(lang, "apps_desc"), "apps", None,
                        ["assets/site.css", "assets/apps.css"]) + header(path, lang, "apps", None, "apps") + body
                   + footer(path, lang))
 
@@ -475,7 +525,7 @@ def games_page(lang):
     body = (f'<main id="main" class="games-index">\n  <div class="page-head"><h1>Games</h1>'
             f'<p class="lead">{e(w(lang, "games_lead"))}</p></div>\n{cards}'
             f'  <p class="more">{e(w(lang, "games_more"))}</p>\n</main>\n')
-    return path, (head(path, lang, f'Games — {BRAND[lang]}', w(lang, "games_desc"), "games", None,
+    return path, (head(path, lang, f'Games — {site_name(lang)}', w(lang, "games_desc"), "games", None,
                        ["assets/site.css", "assets/games.css"]) + header(path, lang, "games", None, "games") + body
                   + footer(path, lang, "games"))
 
@@ -483,8 +533,7 @@ def games_page(lang):
 def product_page(p, lang):
     path = page_path("product", lang, p["slug"])
     d = p["division"]
-    art = {"panel": panel_html(), "slots": slots_html(p, lang) if p["hero"] == "slots" else "",
-           "board": f'<div class="rug">{board_svg()}</div>'}[p["hero"]]
+    art = art_html(p, lang)
     feats = "".join(f"<li>{e(x)}</li>" for x in p["features"][lang])
     sections = f'<section aria-labelledby="f-h"><h2 id="f-h">{e(w(lang, "features_h"))}</h2><ul class="features">{feats}</ul></section>\n'
     if p.get("price"):
@@ -495,16 +544,22 @@ def product_page(p, lang):
     sections += (f'<section aria-labelledby="l-h"><h2 id="l-h">{e(w(lang, "links_h"))}</h2>'
                  f'<p class="actions">{policy_links(path, p, lang)}</p></section>\n')
     status = f'<p class="status">{e(p["status"][lang])}</p>' if p.get("status") else ""
-    back = "back_games" if d == "games" else "back_apps"
+    # The way to get it sits in the first screen, before the facts; the same link stays with the policies below.
+    get = (f'<p class="hero-actions"><a class="btn" href="{p["store"]}">{e(store_label(p, lang))}</a></p>'
+           if p.get("store") else "")
+    if LIST_PAGES:
+        back = f'<a href="{link(path, d, lang)}">{e(w(lang, "back_games" if d == "games" else "back_apps"))}</a>'
+    else:
+        back = f'<a href="{link(path, "top", lang)}">{e(w(lang, "other_works"))}</a>'
     body = (f'<main id="main" class="product product-{p["slug"]}">\n'
             f'  <div class="product-hero">\n    <div class="product-id">\n'
             f'      {icon(path, p, lang, 96)}\n'
             f'      <p class="kind">{e(p["kind"][lang])}</p>\n'
             f'      <h1>{e(p["name"][lang])}</h1>\n      <p class="tagline">{e(p["tagline"][lang])}</p>\n'
-            f'      <p class="summary">{e(p["summary"][lang])}</p>\n      {status}\n'
+            f'      <p class="summary">{e(p["summary"][lang])}</p>\n      {status}{get}\n'
             f'      {facts_dl(p, lang)}\n    </div>\n    {art}\n  </div>\n'
             f'  <div class="product-body">\n{sections}  </div>\n'
-            f'  <p class="back"><a href="{link(path, d, lang)}">{e(w(lang, back))}</a></p>\n</main>\n')
+            f'  <p class="back">{back}</p>\n</main>\n')
     title = f'{p["name"][lang]} — {p["tagline"][lang]}'
     return path, (head(path, lang, title, p["summary"][lang], "product", p["slug"], ["assets/site.css", f"assets/{d}.css"])
                   + header(path, lang, "product", p["slug"], d) + body + footer(path, lang, d))
@@ -526,7 +581,14 @@ def not_found_page():
 
 
 def main():
-    pages = [top_page(l) for l in SITE_LANGS] + [apps_page(l) for l in SITE_LANGS] + [games_page(l) for l in SITE_LANGS]
+    pages = [top_page(l) for l in SITE_LANGS]
+    if LIST_PAGES:
+        pages += [apps_page(l) for l in SITE_LANGS] + [games_page(l) for l in SITE_LANGS]
+    else:
+        # This script never deletes; a list page left from an earlier build would be published as it is.
+        for stale in [page_path(d, l) for d in DIVISIONS for l in SITE_LANGS]:
+            if os.path.exists(stale):
+                print("note: LIST_PAGES is off but this page exists, remove it:", stale)
     pages += [product_page(p, l) for p in PRODUCTS for l in p["langs"]]
     pages.append(not_found_page())
     for path, text in pages:
