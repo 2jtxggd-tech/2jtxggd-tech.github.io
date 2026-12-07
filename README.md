@@ -26,7 +26,7 @@ These URLs are registered in App Store Connect or given to users. Never move or 
 - Privacy Policy (English): https://2jtxggd-tech.github.io/nineclip/en/privacy-policy.html
 - Support (English): https://2jtxggd-tech.github.io/nineclip/en/support.html
 
-### Cat Reversi (ねこリバーシ), not yet published
+### Sunbeam Cats: Reversi (ねこのひだまりリバーシ, renamed from ねこリバーシ / Cat Reversi on 2026-11-27), not yet published
 
 - Privacy Policy: `nekoreversi/privacy-policy.html`, and the same page in `nekoreversi/en/`, `nekoreversi/zh-Hant/`, `nekoreversi/ko/`
 - Support: `nekoreversi/support.html`, and the same three language folders

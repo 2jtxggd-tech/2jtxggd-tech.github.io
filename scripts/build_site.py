@@ -112,7 +112,7 @@ PRODUCTS = [
                  "zh-Hant": "nekoreversi/zh-Hant/privacy-policy.html", "ko": "nekoreversi/ko/privacy-policy.html"},
         support={"ja": "nekoreversi/support.html", "en": "nekoreversi/en/support.html",
                  "zh-Hant": "nekoreversi/zh-Hant/support.html", "ko": "nekoreversi/ko/support.html"},
-        name={"ja": "ねこリバーシ", "en": "Cat Reversi", "zh-Hant": "貓咪黑白棋", "ko": "고양이 리버시"},
+        name={"ja": "ねこのひだまりリバーシ", "en": "Sunbeam Cats: Reversi", "zh-Hant": "暖陽貓咪黑白棋", "ko": "햇살 고양이 리버시"},
         kind={"ja": "iPhone・iPad のリバーシゲーム", "en": "A reversi game for iPhone and iPad",
               "zh-Hant": "適用於 iPhone 與 iPad 的黑白棋遊戲", "ko": "iPhone·iPad용 리버시 게임"},
         tagline={"ja": "白猫と黒猫が、リビングで陣取り。", "en": "A white cat and a black cat claim the living room.",
@@ -121,41 +121,44 @@ PRODUCTS = [
                 "zh-Hant": "正在準備於 App Store 上架。", "ko": "App Store 출시를 준비하고 있어요."},
         summary={
             "ja": "白猫と黒猫がリビングで陣取りをする、6×6 のリバーシゲームです。CPU との対戦と、1 台を交代で使うふたり対戦ができます。",
-            "en": "Cat Reversi is a 6×6 reversi game in which a white cat and a black cat claim a living room. You can "
+            "en": "Sunbeam Cats: Reversi is a 6×6 reversi game in which a white cat and a black cat claim a living room. You can "
                   "play against the CPU, or with two players taking turns on one device.",
-            "zh-Hant": "貓咪黑白棋是一款 6×6 的黑白棋遊戲，白貓與黑貓在客廳裡搶地盤。可以與 CPU 對戰，也可以兩人輪流使用同一部裝置對戰。",
-            "ko": "고양이 리버시는 흰 고양이와 검은 고양이가 거실에서 자리를 차지하는 6×6 리버시 게임입니다. CPU와 대전하거나, "
+            "zh-Hant": "暖陽貓咪黑白棋是一款 6×6 的黑白棋遊戲，白貓與黑貓在客廳裡搶地盤。可以與 CPU 對戰，也可以兩人輪流使用同一部裝置對戰。",
+            "ko": "햇살 고양이 리버시는 흰 고양이와 검은 고양이가 거실에서 자리를 차지하는 6×6 리버시 게임입니다. CPU와 대전하거나, "
                   "기기 한 대를 번갈아 쓰며 둘이서 할 수 있어요."},
         features={
-            "ja": ["6×6 の盤で遊ぶリバーシ。先におくのは黒猫です。", "CPU の強さは「やさしい」「ふつう」「むずかしい」の 3 つ。",
+            "ja": ["6×6 の盤で遊ぶリバーシ。先におくのは黒猫です。", "CPU の強さは「はじめて」から「とてもむずかしい」までの 5 段階。",
                    "ふたりで遊ぶときは 1 台を交代で。向かい合って遊べる「対面」表示もあります。",
                    "各陣営 1 回だけ使える「またたび」で、空いた角に置いたり、相手の角を 1 匹うばったり。「またたび なし」も選べます。",
                    "うちの子の写真を駒にできます。写真から切りぬいた駒は、端末の中だけに保存します。",
-                   "広告なし、アカウント登録なし。インターネットにつながなくても遊べます。"],
-            "en": ["Reversi on a 6×6 board. The black cat moves first.", "Three CPU levels: Easy, Normal and Hard.",
+                   "アカウント登録なし。インターネットにつながなくても遊べます。"],
+            "en": ["Reversi on a 6×6 board. The black cat moves first.", "Five CPU levels, from Beginner to Expert.",
                    "Two players take turns on one device. The Face to Face view turns the far side toward the other player.",
                    "Catnip, once per side: take an empty corner, or take one of your opponent's corners. You can also "
                    "play with Catnip off.",
                    "Turn a photo of your pet into a piece. Cut-outs stay on your device.",
-                   "No ads and no account. No internet connection needed."],
-            "zh-Hant": ["在 6×6 的棋盤上對弈，黑貓先下。", "CPU 有「簡單」「普通」「困難」三種強度。",
+                   "No account. No internet connection needed."],
+            "zh-Hant": ["在 6×6 的棋盤上對弈，黑貓先下。", "電腦有 5 種難度，從「入門」到「非常困難」。",
                         "雙人對戰時輪流使用同一部裝置，也可以切換成「面對面」顯示。",
                         "每方可使用一次「木天蓼」：放在空的角落，或奪走對方的一個角落。也可以關閉木天蓼。",
                         "可以把自家寵物的照片做成棋子。去背後的棋子只儲存在裝置中。",
-                        "沒有廣告，不需註冊帳號，不連網也能玩。"],
-            "ko": ["6×6 판에서 두는 리버시. 검은 고양이가 먼저 놓아요.", "CPU 강도는 '쉬움', '보통', '어려움' 세 가지예요.",
+                        "不需註冊帳號，不連網也能玩。"],
+            "ko": ["6×6 판에서 두는 리버시. 검은 고양이가 먼저 놓아요.", "CPU 난이도는 '입문'부터 '매우 어려움'까지 5단계예요.",
                    "둘이 하기는 기기 한 대를 번갈아 써요. '마주 보기' 표시로 마주 앉아서도 즐길 수 있어요.",
                    "진영마다 한 번 쓸 수 있는 '캣닢'으로 빈 모서리에 놓거나 상대의 모서리 하나를 빼앗아요. 캣닢 없이도 할 수 있어요.",
                    "우리 집 반려동물 사진으로 말을 만들 수 있어요. 오려 낸 말은 기기 안에만 저장돼요.",
-                   "광고 없음, 계정 등록 없음. 인터넷 연결 없이도 즐길 수 있어요."]},
+                   "계정 등록 없음. 인터넷 연결 없이도 즐길 수 있어요."]},
         price={
-            "ja": "本体は無料です。写真の駒は 1 こ無料で、写真はいつでも取り替えられます。2 こ目からは、1 回の購入で 20 こまで"
-                  "保存できます(月額ではありません)。",
-            "en": "Free to play. One photo piece is free, and you can change its photo anytime. A one-time purchase "
-                  "lets you keep up to 20 (no subscription).",
-            "zh-Hant": "遊戲本體免費。照片棋子可免費保存 1 個，隨時都能更換照片。只要購買一次，就能保存最多 20 個（不是月費）。",
-            "ko": "기본 무료예요. 사진 말은 1개까지 무료이고, 사진은 언제든 바꿀 수 있어요. 한 번 구입하면 최대 20개까지 "
-                  "저장할 수 있어요(월정액이 아니에요)."},
+            "ja": "本体は無料です。ひとりで遊んだあと、ときどき広告が出ます(対局中とふたりで遊ぶときは出ません)。写真の駒は"
+                  "1 個無料です。1 回だけの購入「広告なし ＋ マイ駒20個」で、広告が出なくなり、駒を 20 個まで保存できます"
+                  "(月ごとの支払いはありません)。",
+            "en": "Free to play. After One Player games an ad may appear now and then (never during play or in Two "
+                  "Players). One photo piece is free. A one-time purchase, \"No Ads + 20 Pieces\", removes ads and keeps "
+                  "up to 20 pieces (no subscription).",
+            "zh-Hant": "遊戲本體免費。單人遊玩後偶爾會出現廣告（對局中與雙人對戰時不會出現）。照片棋子可免費保存 1 個。一次性購買「移除廣告＋20個我的棋子」即可不再顯示廣告，並可儲存最多 20 個棋子（沒有月費）。",
+            "ko": "기본 무료예요. 혼자 하기를 마친 뒤 가끔 광고가 나와요(게임 중과 둘이 하기에서는 나오지 않아요). 사진 말은 "
+                  "1개까지 무료예요. 한 번만 구매하는 '광고 제거 + 내 말 20개'로 광고가 나오지 않고, 말을 20개까지 저장할 수 "
+                  "있어요(월 결제는 없어요)."},
         facts={
             "ja": [("platform", "iPhone・iPad"), ("languages", "日本語、English、繁體中文、한국어")],
             "en": [("platform", "iPhone and iPad"), ("languages", "日本語, English, 繁體中文, 한국어")],
