@@ -34,8 +34,9 @@ These URLs are registered in App Store Connect or given to users. Never move or 
 ### app-ads.txt (AdMob), not yet published
 
 - `app-ads.txt` at the site root lists the sales AdMob publisher ID (`DIRECT`, Google's certification ID `f08c47fec0942fa0`).
-  AdMob looks for it at the root of the developer website given on the App Store page, so the store's marketing URL must be
-  `https://2jtxggd-tech.github.io/`. Added 2026-12-07; the development AdMob account is not listed.
+  AdMob takes only the hostname of the App Store marketing URL and looks for `https://<hostname>/app-ads.txt`, so the file
+  must stay at this root; the marketing URL itself may point to a product page. Added 2026-12-07; the development AdMob
+  account is not listed.
 
 ## Source of truth
 
