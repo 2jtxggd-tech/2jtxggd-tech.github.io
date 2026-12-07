@@ -31,6 +31,12 @@ These URLs are registered in App Store Connect or given to users. Never move or 
 - Privacy Policy: `nekoreversi/privacy-policy.html`, and the same page in `nekoreversi/en/`, `nekoreversi/zh-Hant/`, `nekoreversi/ko/`
 - Support: `nekoreversi/support.html`, and the same three language folders
 
+### app-ads.txt (AdMob), not yet published
+
+- `app-ads.txt` at the site root lists the sales AdMob publisher ID (`DIRECT`, Google's certification ID `f08c47fec0942fa0`).
+  AdMob looks for it at the root of the developer website given on the App Store page, so the store's marketing URL must be
+  `https://2jtxggd-tech.github.io/`. Added 2026-12-07; the development AdMob account is not listed.
+
 ## Source of truth
 
 | Public path | Canonical copy |
