@@ -112,7 +112,7 @@ PRODUCTS = [
                  "zh-Hant": "nekoreversi/zh-Hant/privacy-policy.html", "ko": "nekoreversi/ko/privacy-policy.html"},
         support={"ja": "nekoreversi/support.html", "en": "nekoreversi/en/support.html",
                  "zh-Hant": "nekoreversi/zh-Hant/support.html", "ko": "nekoreversi/ko/support.html"},
-        name={"ja": "ねこのひだまりリバーシ", "en": "Sunbeam Cats: Reversi", "zh-Hant": "暖陽貓咪黑白棋", "ko": "햇살 고양이 리버시"},
+        name={"ja": "ねこのひだまりリバーシ", "en": "Sunlit Cats: Reversi", "zh-Hant": "暖陽貓咪黑白棋", "ko": "햇살 고양이 리버시"},
         kind={"ja": "iPhone・iPad のリバーシゲーム", "en": "A reversi game for iPhone and iPad",
               "zh-Hant": "適用於 iPhone 與 iPad 的黑白棋遊戲", "ko": "iPhone·iPad용 리버시 게임"},
         tagline={"ja": "白猫と黒猫が、リビングで陣取り。", "en": "A white cat and a black cat claim the living room.",
@@ -121,7 +121,7 @@ PRODUCTS = [
                 "zh-Hant": "正在準備於 App Store 上架。", "ko": "App Store 출시를 준비하고 있어요."},
         summary={
             "ja": "白猫と黒猫がリビングで陣取りをする、6×6 のリバーシゲームです。CPU との対戦と、1 台を交代で使うふたり対戦ができます。",
-            "en": "Sunbeam Cats: Reversi is a 6×6 reversi game in which a white cat and a black cat claim a living room. You can "
+            "en": "Sunlit Cats: Reversi is a 6×6 reversi game in which a white cat and a black cat claim a living room. You can "
                   "play against the CPU, or with two players taking turns on one device.",
             "zh-Hant": "暖陽貓咪黑白棋是一款 6×6 的黑白棋遊戲，白貓與黑貓在客廳裡搶地盤。可以與 CPU 對戰，也可以兩人輪流使用同一部裝置對戰。",
             "ko": "햇살 고양이 리버시는 흰 고양이와 검은 고양이가 거실에서 자리를 차지하는 6×6 리버시 게임입니다. CPU와 대전하거나, "
