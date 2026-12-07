@@ -15,10 +15,10 @@ BASE_URL = "https://2jtxggd-tech.github.io/"   # used only for canonical and hre
 YEAR = "2026"
 CONTACT = "utapps.support@gmail.com"           # the shared support address (NineClip, Cat Reversi)
 
-# The brand or trade name is not decided (the user decides). While it is None, pages show the plain words
-# "アプリとゲーム / Apps and games" where a name would go and print no copyright holder, so a published page never
-# claims a name that was not chosen. Once chosen, set it here only: {"ja": "…", "en": "…", "zh-Hant": "…", "ko": "…"}.
-BRAND = None
+# The brand (trade name) is UT Studio, the user's decision on 2026-12-07 for all apps and games. It is not the App
+# Store seller: the seller is the individual developer of the Apple account. With None, pages show the plain words
+# "アプリとゲーム / Apps and games" where a name would go and print no copyright holder. Set it here only.
+BRAND = {"ja": "UT Studio", "en": "UT Studio", "zh-Hant": "UT Studio", "ko": "UT Studio"}
 
 # The Apps and Games list pages. Off while the top shows every work; each product keeps its `division` either way.
 # Turn on when the top no longer holds them all: the lists, their header and footer links and the "back" links return.
@@ -149,15 +149,15 @@ PRODUCTS = [
                    "우리 집 반려동물 사진으로 말을 만들 수 있어요. 오려 낸 말은 기기 안에만 저장돼요.",
                    "계정 등록 없음. 인터넷 연결 없이도 즐길 수 있어요."]},
         price={
-            "ja": "本体は無料です。ひとりで遊んだあと、ときどき広告が出ます(対局中とふたりで遊ぶときは出ません)。写真の駒は"
-                  "1 個無料です。1 回だけの購入「広告なし ＋ マイ駒20個」で、広告が出なくなり、駒を 20 個まで保存できます"
+            "ja": "本体は無料です。ひとりで遊んだあと、ときどき広告が出ます(対局中とふたりで遊ぶときは出ません)。写真駒は"
+                  "1 個無料です。1 回だけの購入「広告なし＋写真駒・複数保存」で、広告が出なくなり、写真駒を 20 個まで保存できます"
                   "(月ごとの支払いはありません)。",
             "en": "Free to play. After One Player games an ad may appear now and then (never during play or in Two "
-                  "Players). One photo piece is free. A one-time purchase, \"No Ads + 20 Pieces\", removes ads and keeps "
-                  "up to 20 pieces (no subscription).",
-            "zh-Hant": "遊戲本體免費。單人遊玩後偶爾會出現廣告（對局中與雙人對戰時不會出現）。照片棋子可免費保存 1 個。一次性購買「移除廣告＋20個我的棋子」即可不再顯示廣告，並可儲存最多 20 個棋子（沒有月費）。",
+                  "Players). One photo piece is free. A one-time purchase, \"No Ads + More Photo Pieces\", removes ads and "
+                  "lets you save up to 20 photo pieces (no subscription).",
+            "zh-Hant": "遊戲本體免費。單人遊玩後偶爾會出現廣告（對局中與雙人對戰時不會出現）。照片棋子可免費保存 1 個。一次性購買「移除廣告＋更多照片棋子」即可不再顯示廣告，並可儲存最多 20 個照片棋子（沒有月費）。",
             "ko": "기본 무료예요. 혼자 하기를 마친 뒤 가끔 광고가 나와요(게임 중과 둘이 하기에서는 나오지 않아요). 사진 말은 "
-                  "1개까지 무료예요. 한 번만 구매하는 '광고 제거 + 내 말 20개'로 광고가 나오지 않고, 말을 20개까지 저장할 수 "
+                  "1개까지 무료예요. 한 번만 구매하는 '광고 제거 + 사진 말 추가 저장'으로 광고가 나오지 않고, 사진 말을 20개까지 저장할 수 "
                   "있어요(월 결제는 없어요)."},
         facts={
             "ja": [("platform", "iPhone・iPad"), ("languages", "日本語、English、繁體中文、한국어")],
