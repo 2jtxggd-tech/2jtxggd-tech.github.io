@@ -107,7 +107,7 @@ def w(lang, key):
 PRODUCTS = [
     dict(
         slug="nekoreversi", division="games", langs=["ja", "en", "zh-Hant", "ko"], icon="assets/icons/nekoreversi.png",
-        icon_shape="ios", hero="board", store=None,
+        icon_shape="ios", hero="board", store="https://apps.apple.com/app/id6843916854",
         privacy={"ja": "nekoreversi/privacy-policy.html", "en": "nekoreversi/en/privacy-policy.html",
                  "zh-Hant": "nekoreversi/zh-Hant/privacy-policy.html", "ko": "nekoreversi/ko/privacy-policy.html"},
         support={"ja": "nekoreversi/support.html", "en": "nekoreversi/en/support.html",
@@ -117,8 +117,6 @@ PRODUCTS = [
               "zh-Hant": "適用於 iPhone 與 iPad 的黑白棋遊戲", "ko": "iPhone·iPad용 리버시 게임"},
         tagline={"ja": "白猫と黒猫が、リビングで陣取り。", "en": "A white cat and a black cat claim the living room.",
                  "zh-Hant": "白貓與黑貓，在客廳裡搶地盤。", "ko": "흰 고양이와 검은 고양이의 거실 자리 다툼."},
-        status={"ja": "App Store で配信の準備をしています。", "en": "Being prepared for the App Store.",
-                "zh-Hant": "正在準備於 App Store 上架。", "ko": "App Store 출시를 준비하고 있어요."},
         summary={
             "ja": "白猫と黒猫がリビングで陣取りをする、6×6 のリバーシゲームです。CPU との対戦と、1 台を交代で使うふたり対戦ができます。",
             "en": "Sunlit Cats: Reversi is a 6×6 reversi game in which a white cat and a black cat claim a living room. You can "
